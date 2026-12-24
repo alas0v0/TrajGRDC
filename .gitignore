@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+cache_soft/
+.pytest_cache/
+*.log
+printed_info.txt
+
+results/
+train_files/
+distill_files*/
+soft_files*/
+*.pt
+*.pth
+*.pkl
+
+.env
+.env.*
