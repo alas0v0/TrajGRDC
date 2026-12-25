@@ -1,4 +1,4 @@
-# TrajGRDC
+# TrajGDC
 
 ## Get Start
 
@@ -59,7 +59,7 @@ python main_train_model.py --dataset porto --target_measure dtw --model ConvTraj
 2. Run condensation with soft grids, embedding labels, and relational matching. Replace `/path/to/best_model.pt` with the teacher checkpoint generated under `train_files/` in Step 1.
 
 ```bash
-python main_DM_teacher_net.py --dataset porto --target_measure dtw --model ConvTraj --gpu_id 1 --seed 0 --batch_size 32 --train_epochs 100 --opt_method adam --loss_type triplet --train_target distance --emb_sim_metric euc --syn_method DM --syn_num 300 --syn_ini randomly_select --lr_traj 0.1 --Iteration 500 --eval_it 50 --epoch_eval_train 100 --num_eval 1 --grid_mode soft --temperature 0.7 --neighbor_num 3 --use_label embedding --relational_condensation --teacher_checkpoint /path/to/best_model.pt --distill_output_path ./results/trajgrdc
+python main_DM_teacher_net.py --dataset porto --target_measure dtw --model ConvTraj --gpu_id 1 --seed 0 --batch_size 32 --train_epochs 100 --opt_method adam --loss_type triplet --train_target distance --emb_sim_metric euc --syn_method DM --syn_num 300 --syn_ini randomly_select --lr_traj 0.1 --Iteration 500 --eval_it 50 --epoch_eval_train 100 --num_eval 1 --grid_mode soft --temperature 0.7 --neighbor_num 3 --use_label embedding --relational_condensation --teacher_checkpoint /path/to/best_model.pt --distill_output_path ./results/trajgdc
 ```
 
-Evaluation runs automatically during condensation. The selected synthetic trajectories (`syn_trajs_best.pt`), labels (`syn_ys_best.pt`), run configuration, and logs are saved under `results/trajgrdc/`.
+Evaluation runs automatically during condensation. The selected synthetic trajectories (`syn_trajs_best.pt`), labels (`syn_ys_best.pt`), run configuration, and logs are saved under `results/trajgdc/`.
